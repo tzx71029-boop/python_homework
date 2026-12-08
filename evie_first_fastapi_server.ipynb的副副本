@@ -1,0 +1,114 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/tzx71029-boop/python_homework/blob/main/evie_first_fastapi_server.ipynb%E7%9A%84%E5%89%AF%E5%89%AF%E6%9C%AC\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 12,
+      "metadata": {
+        "id": "0jxgzjbHL4DT"
+      },
+      "outputs": [],
+      "source": [
+        "!pip install -q fastapi uvicorn"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%%writefile main.py\n",
+        "from fastapi import FastAPI\n",
+        "\n",
+        "app = FastAPI()\n",
+        "\n",
+        "@app.get(\"/\")\n",
+        "def read_root():\n",
+        "    return {\"message\": \"Hello from Yomin!\"}\n",
+        "\n",
+        "@app.get(\"/add/{a}/{b}\")\n",
+        "def add(a: int, b: int):\n",
+        "    return {\"result\": a + b}\n",
+        "\n",
+        "@app.get(\"/mutiply/{a}/{b}\")\n",
+        "def multiply(a: int, b: int):\n",
+        "  return {\"result\"： a * b}"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ZdiRCxP9MKD_",
+        "outputId": "7de1f9f5-3786-48ed-8047-649a770b74ef"
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Overwriting main.py\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import subprocess\n",
+        "import time\n",
+        "from google.colab import output\n",
+        "\n",
+        "# 在背景啟動 FastAPI Server\n",
+        "subprocess.Popen([\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--reload\"])\n",
+        "time.sleep(2)  # 等待伺服器啟動\n",
+        "\n",
+        "# 取得 Colab 內建的預覽網址\n",
+        "url = output.eval_js(\"google.colab.kernel.proxyPort(8000)\").rstrip(\"/\")\n",
+        "print(\"API 首頁:\", url)\n",
+        "print(\"Swagger 測試介面:\", f\"{url}/docs\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 52
+        },
+        "id": "tcq2WrCaMa8B",
+        "outputId": "3d4c7770-80e3-4693-f4f0-f2aec3cd5c53"
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "API 首頁: https://8000-m-s-ase1c0-sdx707w4sw3d-c.asia-east1.prod.r.colab.dev\n",
+            "Swagger 測試介面: https://8000-m-s-ase1c0-sdx707w4sw3d-c.asia-east1.prod.r.colab.dev/docs\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
